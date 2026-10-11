@@ -5,6 +5,21 @@
 
 var aliases = {};
 
+var HIVE_URL =
+  "https://chromewebstore.google.com/detail/hive-%E2%80%93-share-bookmarks-al/fllgmaicmkfhifeadoldefiplgpofdid";
+
+// Sunset alert: red "!" badge + tooltip on the toolbar icon
+function applySunsetAlert() {
+  chrome.action.setBadgeText({ text: "!" });
+  chrome.action.setBadgeBackgroundColor({ color: "#dc2626" });
+  chrome.action.setTitle({
+    title: "Shortcut Manager DELUXE shuts down on Dec 31, 2026 - click to move to the new Hive"
+  });
+}
+applySunsetAlert();
+chrome.runtime.onStartup.addListener(applySunsetAlert);
+chrome.runtime.onInstalled.addListener(applySunsetAlert);
+
 chrome.storage.sync.get(null, function(obj) {
   for (let o in obj) {
     aliases[o] = obj[o];
@@ -38,6 +53,11 @@ chrome.omnibox.onInputChanged.addListener(function(text, suggest) {
       description: `<match>${text}: </match><dim> - Google Search</dim>`
     });
   }
+  // Always offer the migration link as the last suggestion
+  suggestions.push({
+    content: HIVE_URL + "?utm_source=smd_omnibox",
+    description: "<match>Shutting down Dec 31, 2026</match><dim> - press Enter to get the new Hive</dim>"
+  });
   suggest(suggestions);
 });
 

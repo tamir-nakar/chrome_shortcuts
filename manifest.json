@@ -1,8 +1,8 @@
 {
   "name": "Shortcut Manager DELUXE",
   "short_name": "SMD",
-  "description": "usage: type 'go' into the search bar.",
-  "version": "2.6.0",
+  "description": "Shutting down Dec 31, 2026 - please move to the new Hive (search 'Hive share bookmarks' in the Chrome Web Store).",
+  "version": "2.7.0",
   "permissions": ["storage", "activeTab"],
   "background": {
     "service_worker": "js/background.js",

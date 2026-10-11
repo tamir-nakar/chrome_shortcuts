@@ -1,11 +1,29 @@
+const HIVE_URL =
+  "https://chromewebstore.google.com/detail/hive-%E2%80%93-share-bookmarks-al/fllgmaicmkfhifeadoldefiplgpofdid";
+
 $(function () {
   Swal.fire({
-    title: "Important Announcement",
-    html: `Dear Shortcut Manager DELUXE Users,<br>
-    We regret to inform you that Shortcut Manager DELUXE is no longer supported.<br><br>We invite you to explore Hive available <a href='https://chromewebstore.google.com/detail/hive-bookmarks/mgpaacedpjkjfnmjhbfiolffpmpdebdo?utm_source=smdapp' target='_blank'>HERE</a>. <br><br>Hive offers enhanced features, improved performance, and a user-friendly interface.<br><br> To ensure a smooth transition, we recommend exporting your aliases and importing them to Hive.<br> <a href="https://www.youtube.com/watch?v=diSAS294hFY" target="_blank">Here is a step-by-step video guide of how to migrate to Hive </a>.  Thank you for your understanding, and for any assistance, contact us <a href="mailto:hive.ext@gmail.com"> HERE </a>
-    .<br><br>
-    Best,
-    Hive team <br> <img src="https://lh3.googleusercontent.com/DoT1F3h0kbD_QCTmndj4UR8jjavckLvXfh3D9a9MhOaF2lg14c-Q9YDWlv92TADeyqwYG2awG3LLMggzpXulS2UsFQU=s60">`,
+    title: "⚠️ Shutting down on Dec 31, 2026",
+    width: 560,
+    padding: "1em",
+    html: `<div style="font-size:15px;line-height:1.5;text-align:left">
+    Shortcut Manager DELUXE will <b>stop working on December 31, 2026</b>.
+    Its successor, <b>Hive</b>, is free and imports your aliases.<br><br>
+    <b>Move in 2 minutes:</b><br>
+    1. Click <b>Export</b> here and save the <code>.smd</code> file.<br>
+    2. <a href='${HIVE_URL}?utm_source=smd_modal' target='_blank'>Install the new Hive</a>.<br>
+    3. In Hive, open Import and choose that file.<br><br>
+    Need help? <a href="mailto:hive.ext@gmail.com">Contact us</a>.
+    </div>`,
+    confirmButtonText: "Get the new Hive",
+    showCancelButton: true,
+    cancelButtonText: "Remind me later",
+    allowOutsideClick: false,
+    reverseButtons: true,
+  }).then((result) => {
+    if (result.isConfirmed) {
+      window.open(`${HIVE_URL}?utm_source=smd_modal_cta`, "_blank");
+    }
   });
   get();
 
@@ -100,7 +118,7 @@ function get() {
     for (o in obj) {
       insert(o, obj[o]);
     }
-    insert('Get Hive', 'https://chromewebstore.google.com/detail/hive-bookmarks/mgpaacedpjkjfnmjhbfiolffpmpdebdo')
+    insert('Get the new Hive (SMD shuts down Dec 31, 2026)', HIVE_URL + '?utm_source=smd_alias_list')
     insert('Hive on Facebook', 'https://www.facebook.com/Hive.bookmarks')
   });
 }
