@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Shortcut Manager DELUXE",
+  "short_name": "SMD",
+  "description": "Retired. Export your aliases to a file and import them into the new Hive.",
+  "version": "3.0.0",
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Shortcut Manager DELUXE is retired - move to the new Hive",
+    "default_icon": {
+      "16": "icons/16.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    },
+    "default_popup": "retired.html"
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}
